@@ -1,61 +1,40 @@
-### CLI Task Tracker
+# CLI Task Tracker
 
-The **CLI Task Tracker** is a command-line tool designed to help users manage their tasks efficiently through a lightweight, intuitive interface. Built with Python, this task tracker allows users to create, update, list, and delete tasks directly from the terminal. The tasks are stored locally in a JSON file, providing persistent storage without the need for a database.
+A small Python command-line task manager with local JSON storage. Built as a solution to the [roadmap.sh task tracker project](https://roadmap.sh/projects/task-tracker).
 
-#### Features
+## Quick start
 
-- **Add Tasks**: Quickly add new tasks to your to-do list with the `--add` command.
-- **Remove Tasks**: Delete tasks by specifying the task ID with the `--remove` command.
-- **Change Task Status**: Mark tasks as completed or uncompleted with the `--change-status` command.
-- **List Tasks**: View all tasks with the `--tasks` command.
-- **Filter Tasks**: Display only completed or uncompleted tasks using the `--completed` or `--uncompleted` commands.
-
-#### Usage
+Run from the repository root with Python 3:
 
 ```bash
-# Add a task
-python3 cli-task-tracker.py --add "Finish project documentation"
-
-# Remove a task
-python3 cli-task-tracker.py --remove 1
-
-# Mark task as completed/uncompleted
-python3 cli-task-tracker.py --change-status 0
-
-# List all tasks
-python3 cli-task-tracker.py --tasks
-
-# List only completed tasks
-python3 cli-task-tracker.py --completed
-
-# List only uncompleted tasks
-python3 cli-task-tracker.py --uncompleted
+python3 -m task_tracker.cli_task_tracker --add "Review lecture notes"
+python3 -m task_tracker.cli_task_tracker --tasks
+python3 -m task_tracker.cli_task_tracker --change-status 0
+python3 -m task_tracker.cli_task_tracker --remove 0
 ```
 
-#### File Structure
+Tasks are stored in `tasks.json` in the working directory. IDs start at zero and are reassigned after deletion.
 
-- **tasks.json**: Stores tasks and their statuses.
-- **task_tracker.py**: Contains the core logic for managing tasks.
-- **arg_parses.py**: Handles the CLI argument parsing.
-- **cli-task-tracker**: Main executive file.
+## Commands
 
-#### Getting Started
+| Option | Purpose |
+| --- | --- |
+| `--add TEXT` | Add a task |
+| `--tasks` | List tasks |
+| `--change-status ID` | Toggle completion |
+| `--remove ID` | Remove a task |
 
-1. Clone the repository:
+The parser also declares `--completed` and `--uncompleted`, but a dispatch bug currently prevents these filters from being reached. The task-management class implements both filters.
 
-    ```bash
-    git clone https://github.com/Dedstate/CLI-Task-Tracker.git
-    cd CLI-Task-Tracker
-    ```
+## Project layout
 
-2. Run the script with desired commands to manage your tasks.
+- [task.py](task_tracker/task.py): task model and serialization.
+- [task_tracker.py](task_tracker/task_tracker.py): storage and task operations.
+- [arg_parser.py](task_tracker/arg_parser.py): command-line interface.
+- [tests/](tests/): unit tests for the model and tracker.
 
-#### Contributions
+This is a learning project, not a packaged CLI distribution.
 
-Feel free to fork the repository and submit pull requests to improve functionality, fix bugs, or add new features!
+## License
 
----
-
-This simple, modular design can be easily extended and customized to fit different task management needs.
-
-[CLI-Task-Tracker](https://roadmap.sh/projects/task-tracker)
+[MIT](LICENSE).
